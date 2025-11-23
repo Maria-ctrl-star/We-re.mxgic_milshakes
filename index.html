@@ -1,0 +1,763 @@
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>We're.mxgic_milshakes | Dulzura Pastel</title>
+    
+    <!-- LIBRERÍAS EXTERNAS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Fuentes: Chewy (Gordita/Cute) y Comfortaa (Elegante/Redonda) -->
+    <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Comfortaa:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'pastel-purple': '#E0BBE4',
+                        'pastel-blue': '#957DAD',
+                        'pastel-pink': '#FEC8D8',
+                        'pastel-mint': '#D291BC', 
+                        'cool-white': '#F7F9FC',
+                        'deep-purple': '#4A3B69',
+                    },
+                    fontFamily: {
+                        sans: ['Comfortaa', 'sans-serif'],
+                        display: ['Chewy', 'cursive'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(149, 125, 173, 0.3)',
+                        'glow': '0 0 20px rgba(224, 187, 228, 0.6)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { 
+            font-family: 'Comfortaa', sans-serif; 
+            background-color: #F7F9FC;
+            background-image: radial-gradient(#E0BBE4 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        
+        h1, h2, h3, h4, .brand-font { 
+            font-family: 'Chewy', cursive; 
+            letter-spacing: 1px;
+        }
+
+        /* Fondo de Mariposas Minimalistas */
+        .butterfly-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 30 C 35 20, 45 20, 50 30 C 45 40, 35 40, 30 30 M30 30 C 25 20, 15 20, 10 30 C 15 40, 25 40, 30 30' stroke='%23D291BC' stroke-width='1' fill='none' opacity='0.2'/%3E%3C/svg%3E");
+        }
+
+        /* Estilo de botones delicados */
+        .btn-delicate {
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid #957DAD;
+            color: #957DAD;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+        
+        .btn-delicate:hover {
+            background: #957DAD;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(149, 125, 173, 0.4);
+        }
+
+        /* Checkbox personalizado para toppings (Estilo píldora) */
+        .topping-option input:checked + div {
+            background-color: #957DAD;
+            color: white;
+            border-color: #957DAD;
+            box-shadow: 0 4px 12px rgba(149, 125, 173, 0.4);
+        }
+        
+        .topping-option div {
+            transition: all 0.2s ease;
+        }
+
+        /* Animación flotante suave */
+        .float-anim {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* Estilo para el Modal de Carrito y Mensajes */
+        .modal {
+            transition: opacity 0.3s ease-in-out;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+        .modal-content {
+            transform: translateY(20px);
+            transition: transform 0.3s ease-in-out;
+        }
+        .modal.open .modal-content {
+            transform: translateY(0);
+        }
+
+    </style>
+</head>
+
+<body class="text-gray-600 selection:bg-pastel-purple selection:text-white">
+
+    <!-- Fondo de Mariposas -->
+    <div class="butterfly-bg"></div>
+
+    <!-- NAVEGACIÓN -->
+    <nav class="bg-white/80 backdrop-blur-md fixed w-full z-50 top-0 border-b border-pastel-purple/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-24 items-center">
+                <!-- Logo -->
+                <div class="flex items-center gap-3 cursor-pointer group">
+                    <div class="bg-pastel-blue p-3 rounded-full text-white group-hover:scale-110 transition duration-300">
+                        <i data-lucide="sparkles" class="h-6 w-6"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display text-3xl text-deep-purple leading-none">We're.mxgic</span>
+                        <span class="text-xs tracking-widest text-pastel-blue font-bold uppercase">Milkshakes</span>
+                    </div>
+                </div>
+                
+                <!-- Menú Escritorio -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#inicio" class="text-gray-500 hover:text-pastel-blue font-bold text-sm tracking-wide transition">INICIO</a>
+                    <a href="#sabores" class="text-gray-500 hover:text-pastel-blue font-bold text-sm tracking-wide transition">SABORES</a>
+                    <a href="#crear" class="text-gray-500 hover:text-pastel-blue font-bold text-sm tracking-wide transition">CREAR</a>
+                    <a href="#contacto" class="text-gray-500 hover:text-pastel-blue font-bold text-sm tracking-wide transition">CONTACTO</a>
+                    <button onclick="toggleCartModal(true)" class="btn-delicate px-6 py-2 font-bold text-sm relative">
+                        VER CARRITO 
+                        <span id="cart-count" class="absolute -top-3 -right-3 bg-pastel-pink text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center opacity-0 transition-opacity duration-300">0</span>
+                    </button>
+                </div>
+
+                <!-- Botón Móvil -->
+                <div class="md:hidden flex items-center gap-4">
+                    <button onclick="toggleCartModal(true)" class="text-pastel-blue hover:text-deep-purple transition relative">
+                        <i data-lucide="shopping-bag" class="h-8 w-8"></i>
+                        <span id="cart-count-mobile" class="absolute -top-1 -right-1 bg-pastel-pink text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center opacity-0 transition-opacity duration-300">0</span>
+                    </button>
+                    <button onclick="toggleMenu()" class="text-pastel-blue hover:text-deep-purple transition">
+                        <i data-lucide="menu" class="h-8 w-8"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Menú Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur border-t border-pastel-purple/10 p-6 text-center space-y-4 shadow-soft">
+            <a href="#inicio" class="block text-gray-500 font-bold">Inicio</a>
+            <a href="#sabores" class="block text-gray-500 font-bold">Sabores</a>
+            <a href="#crear" class="block text-gray-500 font-bold">Crear</a>
+            <a href="#contacto" class="block text-pastel-blue font-bold">Contacto</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION (PORTADA) -->
+    <section id="inicio" class="pt-40 pb-20 px-4 relative overflow-hidden min-h-screen flex items-center">
+        <div class="max-w-7xl mx-auto w-full flex flex-col-reverse md:flex-row items-center gap-12 md:gap-20">
+            
+            <!-- Texto -->
+            <div class="md:w-1/2 text-center md:text-left z-10">
+                <div class="inline-flex items-center gap-2 bg-white border border-pastel-purple px-4 py-2 rounded-full mb-6 shadow-sm animate-pulse">
+                    <span class="text-xl">🦋</span>
+                    <span class="text-pastel-blue font-bold text-xs tracking-wider">EDICIÓN LIMITADA</span>
+                </div>
+                
+                <h1 class="text-6xl md:text-8xl font-display text-deep-purple mb-6 leading-tight drop-shadow-sm">
+                    Magia en <br>
+                    <span class="text-pastel-blue">Cada Vaso</span>
+                </h1>
+                
+                <p class="text-lg text-gray-500 mb-10 leading-loose font-light max-w-lg mx-auto md:mx-0">
+                    Descubre un universo de sabores soñados. Batidos artesanales preparados con amor, nubes de azúcar y un toque de polvo de hadas.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-5 justify-center md:justify-start">
+                    <a href="#sabores" class="bg-pastel-blue text-white px-10 py-4 rounded-3xl font-bold hover:bg-deep-purple transition shadow-soft hover:shadow-lg flex items-center justify-center gap-3">
+                        <span>✨</span> Explorar Sabores
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Imagen Principal (Unicornio Arcoíris - USO CORRECTO DE __image_proxy_url()) -->
+            <div class="md:w-1/2 relative h-[500px] w-full flex items-center justify-center">
+                <div class="absolute inset-0 bg-gradient-to-tr from-pastel-pink/20 to-pastel-blue/20 rounded-full filter blur-3xl opacity-50"></div>
+                
+                <img src="https://i.pinimg.com/736x/23/bb/22/23bb2225da3229b4f3b85f0968a0e2c0.jpg" 
+                     loading="lazy" <!-- AGREGADO: Carga perezosa -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE SABORES -->
+    <section id="sabores" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20">
+                <h2 class="text-5xl text-deep-purple mb-4">Nuestra Galería de Sabores</h2>
+                <p class="text-pastel-blue font-bold tracking-widest text-sm uppercase">Selecciona tu favorita</p>
+                <div class="w-24 h-1 bg-pastel-pink mx-auto mt-6 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8">
+                
+                <!-- 1. Unicornio Arcoíris (Grande) -->
+                <div class="group md:col-span-2 row-span-2 bg-white rounded-[40px] p-4 hover:shadow-soft transition duration-500 border border-gray-100">
+                    <div class="h-full flex flex-col">
+                        <div class="relative overflow-hidden rounded-[30px] flex-grow h-96 md:h-auto">
+                            <img src="https://i.pinimg.com/736x/29/9b/14/299b14ed019f09cff2374ea06972e08f.jpg" 
+                                 loading="lazy" <!-- AGREGADO: Carga perezosa -->z
+                                 
+                                 class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700" alt="Unicornio Arcoíris">
+                            <div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-4 py-1 rounded-full text-xs font-bold text-pastel-blue shadow-sm">BEST SELLER</div>
+                        </div>
+                        <div class="mt-6 px-2 pb-2 flex justify-between items-end">
+                            <div>
+                                <h3 class="text-3xl text-deep-purple mb-1">Unicornio Arcoíris</h3>
+                                <p class="text-sm text-gray-400 mb-2">Helado multicolor, chispitas mágicas y nube de algodón.</p>
+                                <span class="text-lg font-bold text-pastel-blue">$18.000</span>
+                            </div>
+                            <button onclick="agregarCarrito('Unicornio Arcoíris', 18000)" class="btn-delicate h-12 w-12 flex items-center justify-center rounded-full text-xl">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Mora Azul -->
+                <div class="group bg-white rounded-[35px] p-3 hover:shadow-soft transition duration-500 border border-gray-100">
+                    <div class="aspect-square overflow-hidden rounded-[25px] mb-4">
+                        <img src="https://i.pinimg.com/736x/ce/ab/2b/ceab2b2623db6312b86392b5d990d984.jpg" 
+                             loading="lazy" <!-- AGREGADO: Carga perezosa -->
+                             
+                    </div>
+                    <div class="text-center pb-2">
+                        <h3 class="text-xl text-deep-purple">Mora Azul</h3>
+                        <p class="text-xs text-gray-400 mb-2">Arándanos frescos</p>
+                        <p class="text-sm font-bold text-pastel-blue mb-2">$15.000</p>
+                        <button onclick="agregarCarrito('Mora Azul', 15000)" class="text-xs font-bold text-pastel-blue hover:text-deep-purple transition">AGREGAR +</button>
+                    </div>
+                </div>
+
+                <!-- 3. Oreo -->
+                <div class="group bg-white rounded-[35px] p-3 hover:shadow-soft transition duration-500 border border-gray-100">
+                    <div class="aspect-square overflow-hidden rounded-[25px] mb-4">
+                        <img src="https://i.pinimg.com/736x/4b/c8/7d/4bc87d7cbc7ab3d82111efb46e9cfbeb.jpg" 
+                             loading="lazy" <!-- AGREGADO: Carga perezosa -->
+                             
+                    </div>
+                    <div class="text-center pb-2">
+                        <h3 class="text-xl text-deep-purple">Oreo Dream</h3>
+                        <p class="text-xs text-gray-400 mb-2">Con galleta triturada</p>
+                        <p class="text-sm font-bold text-pastel-blue mb-2">$16.000</p>
+                        <button onclick="agregarCarrito('Oreo', 16000)" class="text-xs font-bold text-pastel-blue hover:text-deep-purple transition">AGREGAR +</button>
+                    </div>
+                </div>
+
+                <!-- 4. Frutos Rojos -->
+                <div class="group md:col-span-2 bg-white rounded-[40px] p-4 flex items-center gap-6 hover:shadow-soft transition duration-500 border border-gray-100">
+                    <div class="w-1/2 h-40 overflow-hidden rounded-[30px]">
+                        <img src="https://i.pinimg.com/736x/a3/34/14/a334144a626a1dfa1d294674a4297561.jpg" 
+                             loading="lazy" <!-- AGREGADO: Carga perezosa -->
+                             
+                    </div>
+                    <div class="w-1/2 pr-4">
+                        <h3 class="text-2xl text-deep-purple mb-2">Frutos Rojos</h3>
+                        <p class="text-sm text-gray-400 mb-2">Fresa, frambuesa y cereza.</p>
+                        <p class="text-lg font-bold text-pastel-blue mb-3">$15.500</p>
+                        <button onclick="agregarCarrito('Frutos Rojos', 15500)" class="btn-delicate px-6 py-2 text-xs font-bold">LO QUIERO</button>
+                    </div>
+                </div>
+
+                <!-- 5. Maracuyá -->
+                <div class="group bg-white rounded-[35px] p-3 hover:shadow-soft transition duration-500 border border-gray-100">
+                    <div class="aspect-square overflow-hidden rounded-[25px] mb-4">
+                        <img src="https://i.pinimg.com/1200x/8c/a1/70/8ca1709102cb8144c58e1de04c17f446.jpg" 
+                             loading="lazy" <!-- AGREGADO: Carga perezosa -->
+                             
+                    </div>
+                    <div class="text-center pb-2">
+                        <h3 class="text-xl text-deep-purple">Maracuyá</h3>
+                        <p class="text-xs text-gray-400 mb-2">Ácido y tropical</p>
+                        <p class="text-sm font-bold text-pastel-blue mb-2">$14.000</p>
+                        <button onclick="agregarCarrito('Maracuyá', 14000)" class="text-xs font-bold text-pastel-blue hover:text-deep-purple transition">AGREGAR +</button>
+                    </div>
+                </div>
+
+                <!-- 6. Mango -->
+                <div class="group bg-white rounded-[35px] p-3 hover:shadow-soft transition duration-500 border border-gray-100">
+                    <div class="aspect-square overflow-hidden rounded-[25px] mb-4">
+                        <img src="https://i.pinimg.com/1200x/cc/62/f8/cc62f87d54d1670a44d69c9ece6f3bc4.jpg" 
+                             loading="lazy" <!-- AGREGADO: Carga perezosa -->
+                             
+                    </div>
+                    <div class="text-center pb-2">
+                        <h3 class="text-xl text-deep-purple">Mango Royal</h3>
+                        <p class="text-xs text-gray-400 mb-2">Dulce natural</p>
+                        <p class="text-sm font-bold text-pastel-blue mb-2">$14.000</p>
+                        <button onclick="agregarCarrito('Mango', 14000)" class="text-xs font-bold text-pastel-blue hover:text-deep-purple transition">AGREGAR +</button>
+                    </div>
+                </div>
+
+                <!-- 7. Arequipe -->
+                <div class="group bg-white rounded-[35px] p-3 hover:shadow-soft transition duration-500 border border-gray-100">
+                    <div class="aspect-square overflow-hidden rounded-[25px] mb-4">
+                        <img src="https://i.pinimg.com/1200x/c1/b7/78/c1b7781e800b1eee5048bd2359e75297.jpg" 
+                             loading="lazy" <!-- AGREGADO: Carga perezosa -->
+                             
+                    </div>
+                    <div class="text-center pb-2">
+                        <h3 class="text-xl text-deep-purple">Arequipe</h3>
+                        <p class="text-xs text-gray-400 mb-2">Dulzura clásica</p>
+                        <p class="text-sm font-bold text-pastel-blue mb-2">$14.500</p>
+                        <button onclick="agregarCarrito('Arequipe', 14500)" class="text-xs font-bold text-pastel-blue hover:text-deep-purple transition">AGREGAR +</button>
+                    </div>
+                </div>
+
+                <!-- 8. Avena Cubana -->
+                <div class="group bg-white rounded-[35px] p-3 hover:shadow-soft transition duration-500 border border-gray-100">
+                    <div class="aspect-square overflow-hidden rounded-[25px] mb-4">
+                        <img src="https://i.pinimg.com/1200x/5e/f5/41/5ef541c3aa40b65567818ea1cfbba24c.jpg" 
+                             loading="lazy" <!-- AGREGADO: Carga perezosa -->
+                             
+                    </div>
+                    <div class="text-center pb-2">
+                        <h3 class="text-xl text-deep-purple">Avena Cubana</h3>
+                        <p class="text-xs text-gray-400 mb-2">Cremosa y suave</p>
+                        <p class="text-sm font-bold text-pastel-blue mb-2">$13.000</p>
+                        <button onclick="agregarCarrito('Avena', 13000)" class="text-xs font-bold text-pastel-blue hover:text-deep-purple transition">AGREGAR +</button>
+                    </div>
+                </div>
+
+                <!-- 9. Mandarina -->
+                <div class="group bg-white rounded-[35px] p-3 hover:shadow-soft transition duration-500 border border-gray-100">
+                    <div class="aspect-square overflow-hidden rounded-[25px] mb-4">
+                        <img src="https://i.pinimg.com/736x/09/c6/f9/09c6f94d929c0d3bf518131c201a76b8.jpg" 
+                             loading="lazy" <!-- AGREGADO: Carga perezosa -->
+                             
+                    </div>
+                    <div class="text-center pb-2">
+                        <h3 class="text-xl text-deep-purple">Mandarina</h3>
+                        <p class="text-xs text-gray-400 mb-2">Cítrico Refrescante</p>
+                        <p class="text-sm font-bold text-pastel-blue mb-2">$14.000</p>
+                        <button onclick="agregarCarrito('Mandarina', 14000)" class="text-xs font-bold text-pastel-blue hover:text-deep-purple transition">AGREGAR +</button>
+                    </div>
+                </div>
+
+                 <!-- 10. Melocotón -->
+                <div class="group bg-white rounded-[35px] p-3 hover:shadow-soft transition duration-500 border border-gray-100">
+                    <div class="aspect-square overflow-hidden rounded-[25px] mb-4">
+                        <img src="https://i.pinimg.com/1200x/00/78/7c/00787c5a174ebea6663059e2d8ede967.jpg" 
+                             loading="lazy" <!-- AGREGADO: Carga perezosa -->
+                            
+                    </div>
+                    <div class="text-center pb-2">
+                        <h3 class="text-xl text-deep-purple">Melocotón</h3>
+                        <p class="text-xs text-gray-400 mb-2">Sabor a verano</p>
+                        <p class="text-sm font-bold text-pastel-blue mb-2">$14.500</p>
+                        <button onclick="agregarCarrito('Melocotón', 14500)" class="text-xs font-bold text-pastel-blue hover:text-deep-purple transition">AGREGAR +</button>
+                    </div>
+                </div>
+                
+                <!-- 11. Galaxia Rosa (Nuevo) -->
+                <div class="group bg-white rounded-[35px] p-3 hover:shadow-soft transition duration-500 border border-gray-100">
+                    <div class="aspect-square overflow-hidden rounded-[25px] mb-4">
+                        <img src="https://i.pinimg.com/1200x/9c/51/36/9c5136b972d23494da8aba94ba19d894.jpg" 
+                             loading="lazy" <!-- AGREGADO: Carga perezosa -->
+                             
+                    </div>
+                    <div class="text-center pb-2">
+                        <h3 class="text-xl text-deep-purple">Galaxia Rosa</h3>
+                        <p class="text-xs text-gray-400 mb-2">Algodón de azúcar espacial</p>
+                        <p class="text-sm font-bold text-pastel-blue mb-2">$16.500</p>
+                        <button onclick="agregarCarrito('Galaxia Rosa', 16500)" class="text-xs font-bold text-pastel-blue hover:text-deep-purple transition">AGREGAR +</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    
+    <!-- NUEVA SECCIÓN: CONTACTO (con formulario) -->
+    <section id="contacto" class="py-24 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl text-deep-purple mb-4">¿Preguntas Mágicas?</h2>
+                <p class="text-pastel-blue font-bold tracking-widest text-sm uppercase">¡Contáctanos y te ayudamos!</p>
+                <div class="w-24 h-1 bg-pastel-pink mx-auto mt-6 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 bg-white rounded-[40px] p-8 md:p-12 shadow-soft border border-pastel-purple/20">
+                <!-- Información de Contacto (Detalles Fijos) -->
+                <div class="space-y-8">
+                    <h3 class="text-3xl font-display text-pastel-blue">Nuestros Detalles</h3>
+                    
+                    <div class="flex items-start gap-4">
+                        <i data-lucide="map-pin" class="h-6 w-6 text-pastel-pink flex-shrink-0 mt-1"></i>
+                        <div>
+                            <p class="font-bold text-deep-purple">Ubicación Mágica</p>
+                            <p class="text-gray-500">Tienda 4/4, Galería Dulce Sueño. Avenida Fantasía, Ciudad.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start gap-4">
+                        <i data-lucide="phone" class="h-6 w-6 text-pastel-pink flex-shrink-0 mt-1"></i>
+                        <div>
+                            <p class="font-bold text-deep-purple">Teléfono</p>
+                            <p class="text-gray-500">+57 311 555 1234 (WhatsApp disponible)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start gap-4">
+                        <i data-lucide="mail" class="h-6 w-6 text-pastel-pink flex-shrink-0 mt-1"></i>
+                        <div>
+                            <p class="font-bold text-deep-purple">Email</p>
+                            <p class="text-gray-500">info@weremxgic.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-4">
+                        <h4 class="font-bold text-deep-purple mb-2">Síguenos en Redes:</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-pastel-blue hover:text-pastel-pink transition"><i data-lucide="instagram" class="h-6 w-6"></i></a>
+                            <a href="#" class="text-pastel-blue hover:text-pastel-pink transition"><i data-lucide="facebook" class="h-6 w-6"></i></a>
+                            <a href="#" class="text-pastel-blue hover:text-pastel-pink transition"><i data-lucide="twitter" class="h-6 w-6"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Formulario de Contacto (Simulado) -->
+                <div>
+                    <h3 class="text-3xl font-display text-pastel-blue mb-6">Envíanos un Mensaje</h3>
+                    <form onsubmit="handleContactForm(event)" class="space-y-4">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700">Tu Nombre</label>
+                            <input type="text" id="name" required class="w-full p-3 border border-gray-200 rounded-lg focus:ring-pastel-blue focus:border-pastel-blue">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700">Tu Email</label>
+                            <input type="email" id="email" required class="w-full p-3 border border-gray-200 rounded-lg focus:ring-pastel-blue focus:border-pastel-blue">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700">Tu Mensaje</label>
+                            <textarea id="message" rows="4" required class="w-full p-3 border border-gray-200 rounded-lg focus:ring-pastel-blue focus:border-pastel-blue"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-deep-purple text-white px-8 py-3 rounded-full font-bold hover:bg-pastel-blue transition shadow-soft">
+                            Enviar Mensaje Mágico
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-deep-purple text-cool-white py-12 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center">
+            
+            <div class="mb-6 md:mb-0 text-center md:text-left">
+                <span class="font-display text-3xl leading-none">We're.mxgic</span>
+                <p class="text-sm text-pastel-purple mt-1">Donde la dulzura se encuentra con la magia.</p>
+            </div>
+
+            <div class="flex space-x-8">
+                <a href="#" class="text-cool-white hover:text-pastel-pink transition flex items-center gap-2">
+                    <i data-lucide="instagram" class="h-6 w-6"></i>
+                    <span class="hidden sm:inline">Instagram</span>
+                </a>
+                <a href="#" class="text-cool-white hover:text-pastel-pink transition flex items-center gap-2">
+                    <i data-lucide="facebook" class="h-6 w-6"></i>
+                    <span class="hidden sm:inline">Facebook</span>
+                </a>
+                <a href="#contacto" class="text-cool-white hover:text-pastel-pink transition flex items-center gap-2">
+                    <i data-lucide="mail" class="h-6 w-6"></i>
+                    <span class="hidden sm:inline">Contacto</span>
+                </a>
+            </div>
+        </div>
+        <div class="text-center text-xs text-pastel-purple mt-8 pt-4 border-t border-pastel-purple/20">
+            &copy; 2025 We're.mxgic Milkshakes. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <!-- MODAL DE CARRITO -->
+    <div id="cartModal" class="modal fixed inset-0 z-[60] opacity-0 pointer-events-none flex items-center justify-center p-4">
+        <div class="modal-content bg-white rounded-[30px] p-8 max-w-lg w-full shadow-soft border-4 border-pastel-purple/30">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-3xl text-deep-purple font-display">Tu Carrito Mágico</h3>
+                <button onclick="toggleCartModal(false)" class="text-pastel-blue hover:text-deep-purple transition">
+                    <i data-lucide="x" class="h-8 w-8"></i>
+                </button>
+            </div>
+
+            <div id="cartItemsContainer" class="max-h-80 overflow-y-auto space-y-4 pr-2">
+                <!-- Los ítems del carrito se insertarán aquí por JS -->
+            </div>
+
+            <p id="emptyCartMessage" class="text-center text-gray-500 italic mt-4">El carrito está vacío. ¡Añade un poco de magia!</p>
+
+            <div class="mt-6 pt-4 border-t border-gray-200">
+                <div class="flex justify-between items-center text-xl font-bold text-deep-purple mb-4">
+                    <span>Total a Pagar:</span>
+                    <span id="cartTotalDisplay" class="text-pastel-pink text-3xl">$0</span>
+                </div>
+                <button onclick="checkout()" class="w-full bg-pastel-blue text-white px-8 py-4 rounded-3xl font-bold hover:bg-deep-purple transition shadow-soft flex items-center justify-center gap-2">
+                    PAGAR AHORA 
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- MODAL DE MENSAJE (Para mensajes de éxito/error) -->
+    <div id="messageModal" class="modal fixed inset-0 z-[65] opacity-0 pointer-events-none flex items-center justify-center p-4">
+        <div class="modal-content bg-white rounded-3xl p-8 max-w-sm w-full shadow-soft border-4 border-pastel-pink/30 text-center">
+            <i id="messageIcon" data-lucide="check-circle" class="h-12 w-12 mx-auto mb-4 text-pastel-blue"></i>
+            <h4 id="messageTitle" class="text-2xl text-deep-purple font-display mb-2">¡Añadido!</h4>
+            <p id="messageText" class="text-gray-600 mb-6">El producto se ha añadido a tu carrito mágico.</p>
+            <button onclick="toggleMessageModal(false)" class="bg-pastel-blue text-white px-6 py-2 rounded-full font-bold text-sm hover:bg-deep-purple transition">
+                ¡Entendido!
+            </button>
+        </div>
+    </div>
+
+
+    <script>
+        // Inicializar iconos de Lucide
+        lucide.createIcons();
+
+        // ------------------------------------
+        // Lógica de Navegación y Utilidades
+        // ------------------------------------
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function formatCurrency(amount) {
+            // Formatea el número a COP (ejemplo de moneda local)
+            return new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', minimumFractionDigits: 0 }).format(amount);
+        }
+
+        function handleContactForm(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            
+            // Simulación de envío de formulario (sin funcionalidad real de backend)
+            toggleMessageModal(true, '¡Gracias!', `Hola ${name}, tu mensaje ha sido enviado. Te responderemos pronto.`, 'send', 'deep-purple');
+            
+            // Limpiar formulario
+            document.getElementById('name').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('message').value = '';
+        }
+        
+        // ------------------------------------
+        // Lógica de Precios y Calculadora
+        // ------------------------------------
+        function calcularTotal() {
+            const basePrice = 10000;
+            const baseSelect = document.getElementById('baseSelect');
+            const baseNameDisplay = document.getElementById('baseName');
+            const toppingChecks = document.querySelectorAll('.topping-check:checked');
+            const toppingList = document.getElementById('toppingList');
+            const toppingsTotalLabel = document.getElementById('toppingsTotalLabel');
+            const noToppingsMessage = document.getElementById('noToppings');
+
+            let toppingPrice = 0;
+            let toppingNames = [];
+            
+            // 1. Calcular precio de toppings y generar lista
+            toppingChecks.forEach(checkbox => {
+                toppingPrice += parseInt(checkbox.value);
+                toppingNames.push(checkbox.dataset.name);
+            });
+
+            const total = basePrice + toppingPrice;
+
+            // 2. Actualizar el resumen del pedido
+            baseNameDisplay.textContent = baseSelect.options[baseSelect.selectedIndex].text;
+            
+            toppingList.innerHTML = ''; // Limpiar lista
+            if (toppingNames.length === 0) {
+                noToppingsMessage.classList.remove('hidden');
+                toppingList.appendChild(noToppingsMessage);
+                toppingsTotalLabel.textContent = formatCurrency(0);
+            } else {
+                noToppingsMessage.classList.add('hidden');
+                toppingNames.forEach(name => {
+                    const li = document.createElement('li');
+                    li.textContent = name;
+                    toppingList.appendChild(li);
+                });
+                toppingsTotalLabel.textContent = formatCurrency(toppingPrice);
+            }
+
+            // 3. Mostrar total
+            document.getElementById('totalDisplay').textContent = formatCurrency(total);
+        }
+        
+        // Inicializar el total al cargar
+        document.addEventListener('DOMContentLoaded', calcularTotal);
+
+
+        // ------------------------------------
+        // Lógica de Carrito de Compras (Simulado)
+        // ------------------------------------
+        let cart = [];
+
+        function updateCartUI() {
+            const container = document.getElementById('cartItemsContainer');
+            const totalDisplay = document.getElementById('cartTotalDisplay');
+            const emptyMessage = document.getElementById('emptyCartMessage');
+            const cartCountDesktop = document.getElementById('cart-count');
+            const cartCountMobile = document.getElementById('cart-count-mobile');
+            
+            container.innerHTML = '';
+            let total = 0;
+
+            if (cart.length === 0) {
+                emptyMessage.style.display = 'block';
+                cartCountDesktop.classList.add('opacity-0');
+                cartCountMobile.classList.add('opacity-0');
+            } else {
+                emptyMessage.style.display = 'none';
+                cartCountDesktop.classList.remove('opacity-0');
+                cartCountMobile.classList.remove('opacity-0');
+                cartCountDesktop.textContent = cart.length;
+                cartCountMobile.textContent = cart.length;
+
+                cart.forEach((item, index) => {
+                    total += item.price;
+
+                    const itemElement = document.createElement('div');
+                    itemElement.className = 'flex justify-between items-center bg-gray-50 p-3 rounded-xl border border-gray-100';
+                    itemElement.innerHTML = `
+                        <div>
+                            <p class="font-bold text-deep-purple">${item.name}</p>
+                            <p class="text-xs text-gray-500">${formatCurrency(item.price)}</p>
+                            ${item.toppings ? `<p class="text-xs text-gray-400 italic">Toppings: ${item.toppings.join(', ')}</p>` : ''}
+                        </div>
+                        <button onclick="removeFromCart(${index})" class="text-pastel-pink hover:text-red-500 transition ml-4">
+                            <i data-lucide="trash-2" class="h-5 w-5"></i>
+                        </button>
+                    `;
+                    container.appendChild(itemElement);
+                });
+            }
+
+            totalDisplay.textContent = formatCurrency(total);
+            // Re-renderizar iconos de Lucide dentro del carrito
+            lucide.createIcons(); 
+        }
+
+        function agregarCarrito(name, price) {
+            cart.push({ name, price, toppings: null });
+            updateCartUI();
+            toggleMessageModal(true, '¡Añadido!', 'Malteada "' + name + '" agregada a tu carrito.', 'check-circle', 'pastel-blue');
+        }
+
+        function addCustomToCart() {
+            const baseSelect = document.getElementById('baseSelect');
+            const baseName = baseSelect.options[baseSelect.selectedIndex].text;
+            const toppingChecks = document.querySelectorAll('.topping-check:checked');
+            
+            let toppingNames = [];
+            let toppingPrice = 0;
+
+            toppingChecks.forEach(checkbox => {
+                toppingPrice += parseInt(checkbox.value);
+                toppingNames.push(checkbox.dataset.name);
+            });
+            
+            const basePrice = 10000;
+            const total = basePrice + toppingPrice;
+            const customName = 'Tu Malteada: ' + baseName;
+
+            cart.push({ 
+                name: customName, 
+                price: total, 
+                toppings: toppingNames.length > 0 ? toppingNames : null 
+            });
+
+            // Limpiar selección después de añadir
+            toppingChecks.forEach(checkbox => checkbox.checked = false);
+            calcularTotal(); // Recalcular y actualizar la UI de la calculadora
+            updateCartUI();
+            toggleMessageModal(true, '¡Creación Mágica!', 'Tu malteada personalizada fue añadida al carrito. Total: ' + formatCurrency(total), 'heart', 'pastel-pink');
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function toggleCartModal(show) {
+            const modal = document.getElementById('cartModal');
+            if (show) {
+                modal.classList.add('open');
+                modal.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                modal.classList.remove('open');
+                modal.classList.add('opacity-0', 'pointer-events-none');
+            }
+        }
+        
+        function toggleMessageModal(show, title = '', text = '', icon = 'check-circle', colorClass = 'pastel-blue') {
+            const modal = document.getElementById('messageModal');
+            const iconElement = document.getElementById('messageIcon');
+            
+            if (show) {
+                document.getElementById('messageTitle').textContent = title;
+                document.getElementById('messageText').textContent = text;
+                iconElement.setAttribute('data-lucide', icon);
+                
+                // Limpiar clases de color viejas y añadir la nueva
+                iconElement.className = iconElement.className.split(' ').filter(c => !c.startsWith('text-')).join(' ');
+                iconElement.classList.add(`text-${colorClass}`);
+                lucide.createIcons(); 
+                
+                modal.classList.add('open');
+                modal.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                modal.classList.remove('open');
+                modal.classList.add('opacity-0', 'pointer-events-none');
+            }
+        }
+        
+        function checkout() {
+            if (cart.length === 0) {
+                toggleCartModal(false);
+                toggleMessageModal(true, '¡Oups!', 'Tu carrito está vacío, no hay nada para pagar.', 'alert-triangle', 'pastel-pink');
+                return;
+            }
+            
+            const finalTotal = document.getElementById('cartTotalDisplay').textContent;
+            
+            toggleCartModal(false);
+            toggleMessageModal(true, '¡Pedido Recibido!', `Tu pedido por ${finalTotal} ha sido procesado (simulado). ¡Gracias por tu magia!`, 'gift', 'deep-purple');
+            
+            // Simular el vaciado del carrito
+            cart = [];
+            updateCartUI();
+        }
+        
+        // Configuración inicial de la IU
+        updateCartUI();
+        
+    </script>
+</body>
+</html>
